@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guichet Recherche — DRED — Université Paris Nanterre</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #1a1a1a;
+  --rouge: #C8102E;
+  --rouge-fonce: #9B0E24;
+  --rouge-clair: #F9E5E8;
+  --rouge-mid: #FADADD;
+  --gris-fonce: #2d2d2d;
+  --gris-moyen: #5a5a5a;
+  --gris-clair: #f4f4f4;
+  --gris-border: #e0e0e0;
+  --blanc: #ffffff;
+  --vert: #1a6b4a;
+  --vert-clair: #e6f4ee;
+  --bleu: #1C4E80;
+  --bleu-clair: #e8f0f8;
+  --orange: #d97706;
+  --orange-clair: #fef3cd;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gris-clair);
+  color: var(--noir);
+  min-height: 100vh;
+}
+
+/* HEADER UPN */
+.upn-bar {
+  background: var(--noir);
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  gap: 1rem;
+}
+.upn-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.upn-n {
+  background: var(--rouge);
+  color: white;
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px;
+}
+.upn-name {
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.upn-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 0.5rem;
+}
+.upn-dred {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.upn-intranet {
+  margin-left: auto;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* HERO */
+.hero {
+  background: var(--blanc);
+  border-bottom: 3px solid var(--rouge);
+  padding: 2.5rem 2rem 2rem;
+}
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--rouge-clair);
+  color: var(--rouge);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 3px;
+  margin-bottom: 1rem;
+}
+.hero-kicker::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--rouge);
+  border-radius: 50%;
+}
+.hero h1 {
+  font-family: 'Source Serif 4', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--noir);
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--rouge);
+}
+.hero-desc {
+  color: var(--gris-moyen);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.hero-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--rouge-mid);
+  border-left: 4px solid var(--rouge);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 6px 6px 0;
+  max-width: 600px;
+}
+.hero-rule-icon { font-size: 1rem; margin-top: 1px; }
+.hero-rule p {
+  font-size: 0.83rem;
+  color: var(--gris-fonce);
+  line-height: 1.5;
+}
+.hero-rule strong { color: var(--rouge-fonce); }
+
+/* CONTENU PRINCIPAL */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* QUESTION CENTRALE */
+.question-block {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.question-block h2 {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--noir);
+  margin-bottom: 0.3rem;
+}
+.question-block p {
+  font-size: 0.85rem;
+  color: var(--gris-moyen);
+}
+
+/* CARDS ORIENTATION */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.orient-card {
+  background: var(--blanc);
+  border: 1.5px solid var(--gris-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.orient-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--rouge);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+  transform-origin: left;
+}
+.orient-card:hover {
+  border-color: var(--rouge);
+  box-shadow: 0 4px 20px rgba(200,16,46,0.08);
+  transform: translateY(-2px);
+}
+.orient-card:hover::before { transform: scaleX(1); }
+.orient-card.selected {
+  border-color: var(--rouge);
+  background: var(--rouge-clair);
+}
+.orient-card.selected::before { transform: scaleX(1); }
+
+.card-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  background: var(--gris-clair);
+}
+.orient-card:hover .card-icon,
+.orient-card.selected .card-icon {
+  background: var(--rouge-mid);
+}
+.card-title {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--noir);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+.card-desc {
+  font-size: 0.8rem;
+  color: var(--gris-moyen);
+  line-height: 1.5;
+}
+.card-arrow {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  color: var(--rouge);
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.orient-card:hover .card-arrow,
+.orient-card.selected .card-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* PANNEAU RÉSULTAT */
+.result-panel {
+  display: none;
+  background: var(--blanc);
+  border: 1.5px solid var(--gris-border);
+  border-radius: 8px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease;
+  margin-bottom: 2rem;
+}
+.result-panel.visible { display: block; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  background: var(--noir);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.result-header h3 {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.result-tag {
+  margin-left: auto;
+  background: var(--rouge);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.result-body { padding: 1.5rem; }
+
+.result-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.result-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.step-num {
+  min-width: 28px; height: 28px;
+  background: var(--rouge);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.step-content {}
+.step-content strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--noir);
+  margin-bottom: 0.2rem;
+}
+.step-content p {
+  font-size: 0.8rem;
+  color: var(--gris-moyen);
+  line-height: 1.5;
+}
+
+.result-cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gris-border);
+}
+.btn-rouge {
+  background: var(--rouge);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-rouge:hover { background: var(--rouge-fonce); transform: translateY(-1px); }
+.btn-outline {
+  background: white;
+  color: var(--gris-fonce);
+  padding: 0.7rem 1.5rem;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--gris-border);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--rouge); color: var(--rouge); }
+
+/* INFO BOX */
+.info-box {
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.info-box.rouge { background: var(--rouge-clair); border-left: 3px solid var(--rouge); color: var(--gris-fonce); }
+.info-box.vert { background: var(--vert-clair); border-left: 3px solid var(--vert); color: var(--gris-fonce); }
+.info-box.bleu { background: var(--bleu-clair); border-left: 3px solid var(--bleu); color: var(--gris-fonce); }
+.info-box.orange { background: var(--orange-clair); border-left: 3px solid var(--orange); color: var(--gris-fonce); }
+
+/* FORMULAIRE */
+.form-section {
+  display: none;
+  animation: slideDown 0.3s ease;
+}
+.form-section.visible { display: block; }
+
+.form-wrap {
+  background: var(--blanc);
+  border: 1.5px solid var(--gris-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.form-top {
+  background: var(--noir);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-top h3 { color: white; font-size: 0.95rem; font-weight: 600; }
+.form-progress {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.prog-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: background 0.2s;
+}
+.prog-dot.active { background: var(--rouge); }
+.prog-dot.done { background: rgba(255,255,255,0.6); }
+
+.form-inner { padding: 1.5rem; }
+.fgroup { margin-bottom: 1.2rem; }
+.fgroup label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--noir);
+  margin-bottom: 0.4rem;
+}
+.fgroup label span { color: var(--rouge); }
+.fgroup input,
+.fgroup select,
+.fgroup textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--gris-border);
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--noir);
+  background: var(--gris-clair);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.fgroup input:focus,
+.fgroup select:focus,
+.fgroup textarea:focus {
+  border-color: var(--rouge);
+  background: white;
+}
+.fgroup textarea { min-height: 80px; resize: vertical; }
+.fgroup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-foot {
+  padding: 1rem 1.5rem;
+  background: var(--gris-clair);
+  border-top: 1px solid var(--gris-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.form-foot-info {
+  font-size: 0.75rem;
+  color: var(--gris-moyen);
+}
+
+/* RECAP */
+.recap-block {
+  background: var(--gris-clair);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.recap-block h4 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rouge);
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--gris-border);
+  padding-bottom: 0.5rem;
+}
+.recap-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  font-size: 0.83rem;
+  border-bottom: 1px dashed var(--gris-border);
+}
+.recap-row:last-child { border-bottom: none; }
+.rl { color: var(--gris-moyen); }
+.rv { font-weight: 600; text-align: right; max-width: 55%; }
+
+/* CONFIRMATION */
+.confirm-wrap {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+.confirm-check {
+  width: 60px; height: 60px;
+  background: #e6f4ee;
+  border: 2px solid var(--vert);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 1.2rem;
+}
+.confirm-num {
+  font-family: 'Source Serif 4', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--rouge);
+  background: var(--rouge-clair);
+  border: 1px solid var(--rouge);
+  border-radius: 5px;
+  padding: 0.6rem 1.5rem;
+  display: inline-block;
+  margin: 0.8rem 0;
+  letter-spacing: 0.05em;
+}
+.confirm-next {
+  background: var(--gris-clair);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-top: 1.2rem;
+  text-align: left;
+  font-size: 0.82rem;
+  color: var(--gris-fonce);
+  line-height: 1.6;
+  border-left: 3px solid var(--vert);
+}
+
+/* CONTACTS FOOTER */
+.contacts-band {
+  background: var(--blanc);
+  border-top: 1px solid var(--gris-border);
+  padding: 1.5rem 2rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.contacts-band h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--noir);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+}
+.contact-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 32px; height: 32px;
+  background: var(--rouge-clair);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-label { font-size: 0.78rem; color: var(--gris-moyen); }
+.contact-val { font-size: 0.83rem; font-weight: 600; color: var(--rouge); }
+
+/* FOOTER */
+.page-footer {
+  background: var(--noir);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.72rem;
+}
+
+/* ANIM */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-inner { animation: fadeUp 0.5s ease; }
+.cards-grid { animation: fadeUp 0.5s ease 0.1s both; }
+
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .fgroup-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.4rem; }
+  .upn-dred { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- BARRE UPN -->
+<div class="upn-bar">
+  <div class="upn-logo">
+    <div class="upn-n">N</div>
+    <span class="upn-name">Université Paris Nanterre</span>
+  </div>
+  <div class="upn-sep"></div>
+  <span class="upn-dred">Direction de la Recherche et des Études Doctorales</span>
+  <div class="upn-intranet">🔒 Intranet personnel</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">Guichet unique DRED</div>
+    <h1>Vous avez un projet de recherche ?<br><em>Commencez ici.</em></h1>
+    <p class="hero-desc">Ce guichet vous oriente vers la bonne procédure en fonction de votre situation et vous permet de déclarer votre projet à la DRED en quelques minutes.</p>
+    <div class="hero-rule">
+      <div class="hero-rule-icon">⚠️</div>
+      <p><strong>Rappel réglementaire :</strong> Les enseignants-chercheurs ne peuvent pas signer directement une convention de recherche. Seul le président de l'université est signataire. Tout projet doit être déclaré à la DRED <strong>avant tout dépôt ou engagement</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENU -->
+<div class="main">
+
+  <!-- ORIENTATION -->
+  <div id="orient-section">
+    <div class="question-block">
+      <h2>Quelle est votre situation ?</h2>
+      <p>Sélectionnez la case qui correspond le mieux à votre projet</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="orient-card" onclick="orient('anr')">
+        <div class="card-icon">🏛</div>
+        <div class="card-title">Je veux répondre à un appel à projet (ANR, AAP...)</div>
+        <div class="card-desc">Financement ANR, PIA, Horizon Europe, Région Île-de-France, appel à projet compétitif...</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="orient-card" onclick="orient('partenariat')">
+        <div class="card-icon">🤝</div>
+        <div class="card-title">Je veux signer un accord avec un partenaire</div>
+        <div class="card-desc">Collaboration de recherche, convention avec un organisme public ou privé, co-publication...</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="orient-card" onclick="orient('cifre')">
+        <div class="card-icon">🎓</div>
+        <div class="card-title">Je veux encadrer un doctorant CIFRE</div>
+        <div class="card-desc">Convention industrielle de formation par la recherche — financement ANRT sur 3 ans</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="orient-card" onclick="orient('prestation')">
+        <div class="card-icon">📋</div>
+        <div class="card-title">Je veux réaliser une prestation ou une expertise</div>
+        <div class="card-desc">Contrat de prestation de service, expertise auprès d'un tiers, étude commandée...</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="orient-card" onclick="orient('info')">
+        <div class="card-icon">💬</div>
+        <div class="card-title">J'ai besoin d'informations ou d'un conseil</div>
+        <div class="card-desc">Je ne sais pas encore quel type de contrat est adapté à ma situation</div>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="orient-card" onclick="orient('autre')">
+        <div class="card-icon">📁</div>
+        <div class="card-title">Mon projet ne rentre dans aucune de ces cases</div>
+        <div class="card-desc">Autre type de financement, situation particulière, question spécifique...</div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- PANNEAUX RÉSULTAT -->
+
+    <div class="result-panel" id="r-anr">
+      <div class="result-header">
+        <span>🏛</span>
+        <h3>Répondre à un appel à projet — Démarche à suivre</h3>
+        <span class="result-tag">Obligatoire</span>
+      </div>
+      <div class="result-body">
+        <div class="info-box rouge">
+          ⚠️ <div>Aucun dossier ne peut être déposé sans l'accord préalable de la DRED. Déclarez votre intention <strong>le plus tôt possible</strong>, idéalement dès que vous identifiez l'appel à projet.</div>
+        </div>
+        <div class="result-steps">
+          <div class="result-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Déclarez votre intention à la DRED</strong>
+              <p>Remplissez le formulaire ci-dessous (5 min). La DRED accuse réception sous 24h et vous contacte pour organiser l'accompagnement.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Rencontrez votre chargé(e) d'appui</strong>
+              <p>Un premier échange avec votre chargé(e) d'appui à la recherche pour cadrer le projet : budget, partenaires, calendrier de montage.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Récupérez les éléments institutionnels</strong>
+              <p>La DRED vous fournit : SIRET, RIB, données financières, lettre de soutien de la présidence, coûts complets.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <strong>Montage et dépôt du dossier</strong>
+              <p>Montage accompagné par la DRED. Le dossier est soumis avec validation institutionnelle.</p>
+            </div>
+          </div>
+        </div>
+        <div class="result-cta-row">
+          <button class="btn-rouge" onclick="showForm('ANR / Appel à projet')">✏️ Déclarer mon projet maintenant</button>
+          <a href="#" class="btn-outline">📄 Voir les AAP en cours</a>
+          <a href="#" class="btn-outline">👤 Contacter mon chargé d'appui</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="r-partenariat">
+      <div class="result-header">
+        <span>🤝</span>
+        <h3>Convention de partenariat — Démarche à suivre</h3>
+        <span class="result-tag">Obligatoire</span>
+      </div>
+      <div class="result-body">
+        <div class="info-box orange">
+          📌 <div>Plusieurs types de conventions existent : <strong>collaboration de recherche, prestation, convention d'accueil</strong>. Si vous n'êtes pas sûr(e), contactez la DRED qui vous orientera.</div>
+        </div>
+        <div class="result-steps">
+          <div class="result-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Déclarez votre intention</strong>
+              <p>Avant tout contact avec le partenaire ou toute négociation, déclarez à la DRED pour qu'elle vous accompagne dès le départ.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Sélection du modèle de convention</strong>
+              <p>La DRED vous propose le modèle adapté à votre situation (collaboration, prestation, accueil...) et négocie les termes avec le partenaire.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Validation et signature</strong>
+              <p>La convention est signée par le président de l'université. Une fois signée, un dossier est ouvert dans OSCAR.</p>
+            </div>
+          </div>
+        </div>
+        <div class="info-box vert">
+          ℹ️ <div>Des frais de gestion de <strong>25%</strong> s'appliquent sur toutes les conventions impliquant un financement. Une annexe scientifique doit toujours être jointe.</div>
+        </div>
+        <div class="result-cta-row">
+          <button class="btn-rouge" onclick="showForm('Convention de partenariat')">✏️ Déclarer mon projet</button>
+          <a href="#" class="btn-outline">📋 Modèles de conventions</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="r-cifre">
+      <div class="result-header">
+        <span>🎓</span>
+        <h3>Convention CIFRE — Démarche à suivre</h3>
+        <span class="result-tag">ANRT</span>
+      </div>
+      <div class="result-body">
+        <div class="info-box bleu">
+          ℹ️ <div>Le dispositif CIFRE permet à un doctorant d'être financé pendant sa thèse (3 ans) par une entreprise en lien avec l'ANRT. Le dossier est renseigné en ligne sur <strong>le site de l'ANRT</strong>.</div>
+        </div>
+        <div class="result-steps">
+          <div class="result-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Préparez le dossier ANRT</strong>
+              <p>Contactez votre directeur de laboratoire et votre chargé(e) d'appui pour les informations sur les contrats en cours dans l'UR. Les lettres du directeur de l'ED et du directeur de thèse sont nécessaires.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Une fois la CIFRE acceptée par l'ANRT</strong>
+              <p>Concluez le contrat de travail avec l'employeur et inscrivez le doctorant à l'ED. Contactez les gestionnaires ED pour les formalités.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Signez la convention CIFRE</strong>
+              <p>Un modèle de convention de collaboration CIFRE doit être conclu dans les 6 mois suivant l'acceptation par l'ANRT.</p>
+            </div>
+          </div>
+        </div>
+        <div class="result-cta-row">
+          <button class="btn-rouge" onclick="showForm('Convention CIFRE')">✏️ Déclarer ma CIFRE</button>
+          <a href="#" class="btn-outline">📞 Contacter les chargés d'appui</a>
+          <a href="#" class="btn-outline">📧 valo-convention@liste.parisnanterre.fr</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="r-prestation">
+      <div class="result-header">
+        <span>📋</span>
+        <h3>Contrat de prestation — Démarche à suivre</h3>
+        <span class="result-tag">Obligatoire</span>
+      </div>
+      <div class="result-body">
+        <div class="result-steps">
+          <div class="result-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <strong>Vérifiez la nature de la prestation</strong>
+              <p>La DRED vérifie que la prestation entre bien dans le champ d'activité de l'établissement et qu'elle ne crée pas de conflit d'intérêt.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <strong>Déclarez à la DRED</strong>
+              <p>Transmettez le descriptif de la prestation, le commanditaire, le montant envisagé et le calendrier.</p>
+            </div>
+          </div>
+          <div class="result-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <strong>Signature et ouverture du dossier</strong>
+              <p>La DRED prépare le contrat, le fait signer par la présidence et ouvre un dossier dans OSCAR.</p>
+            </div>
+          </div>
+        </div>
+        <div class="result-cta-row">
+          <button class="btn-rouge" onclick="showForm('Prestation de recherche')">✏️ Déclarer ma prestation</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="r-info">
+      <div class="result-header">
+        <span>💬</span>
+        <h3>Besoin d'un conseil — Contactez la DRED</h3>
+      </div>
+      <div class="result-body">
+        <p style="font-size:0.9rem;color:var(--gris-moyen);margin-bottom:1.2rem">Vous n'êtes pas sûr(e) de la procédure à suivre ? La DRED est là pour vous orienter. Plusieurs façons de nous contacter :</p>
+        <div class="info-box vert">
+          👤 <div><strong>Votre chargé(e) d'appui à la recherche</strong> est votre interlocuteur privilégié. Il/elle connaît votre laboratoire et peut vous guider rapidement vers la bonne procédure.</div>
+        </div>
+        <div class="result-cta-row">
+          <a href="#" class="btn-rouge">👤 Trouver mon chargé d'appui</a>
+          <a href="mailto:valo-convention@liste.parisnanterre.fr" class="btn-outline">📧 Écrire à la DRED</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-panel" id="r-autre">
+      <div class="result-header">
+        <span>📁</span>
+        <h3>Situation particulière — Contactez la DRED</h3>
+      </div>
+      <div class="result-body">
+        <p style="font-size:0.9rem;color:var(--gris-moyen);margin-bottom:1.2rem">Votre situation ne correspond à aucune des catégories ? Utilisez le formulaire de déclaration libre ou contactez directement la DRED.</p>
+        <div class="result-cta-row">
+          <button class="btn-rouge" onclick="showForm('Autre / Situation particulière')">✏️ Déclarer mon projet</button>
+          <a href="mailto:valo-convention@liste.parisnanterre.fr" class="btn-outline">📧 Écrire à la DRED</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULAIRE -->
+  <div class="form-section" id="form-section">
+    <div class="form-wrap">
+      <div class="form-top">
+        <h3 id="form-title">Déclaration de projet</h3>
+        <div class="form-progress">
+          <div class="prog-dot active" id="pd1"></div>
+          <div class="prog-dot" id="pd2"></div>
+          <div class="prog-dot" id="pd3"></div>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 1 -->
+      <div id="fe1">
+        <div class="form-inner">
+          <div class="info-box bleu" style="margin-bottom:1.2rem">
+            ℹ️ <div style="font-size:0.8rem">Type de projet sélectionné : <strong id="type-display"></strong>. Vous pouvez modifier cette information ci-dessous si nécessaire.</div>
+          </div>
+          <div class="fgroup">
+            <label>Intitulé du projet <span>*</span></label>
+            <input type="text" id="f-intitule" placeholder="Titre provisoire ou définitif">
+          </div>
+          <div class="fgroup">
+            <label>Financeur ou partenaire visé <span>*</span></label>
+            <input type="text" id="f-financeur" placeholder="ANR, Région IDF, Entreprise X...">
+          </div>
+          <div class="fgroup">
+            <label>Date de dépôt ou signature prévue <span>*</span></label>
+            <input type="date" id="f-date">
+          </div>
+          <div class="fgroup">
+            <label>Description courte</label>
+            <textarea id="f-desc" placeholder="Thématique, objectifs, contexte... (optionnel)"></textarea>
+          </div>
+        </div>
+        <div class="form-foot">
+          <span class="form-foot-info">Étape 1 sur 3</span>
+          <div style="display:flex;gap:0.6rem">
+            <button class="btn-outline" onclick="hideForm()">← Retour</button>
+            <button class="btn-rouge" onclick="fNext(1)">Continuer →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 -->
+      <div id="fe2" style="display:none">
+        <div class="form-inner">
+          <div class="fgroup-row">
+            <div class="fgroup">
+              <label>Prénom <span>*</span></label>
+              <input type="text" id="f-prenom" placeholder="Prénom">
+            </div>
+            <div class="fgroup">
+              <label>Nom <span>*</span></label>
+              <input type="text" id="f-nom" placeholder="Nom">
+            </div>
+          </div>
+          <div class="fgroup">
+            <label>Laboratoire <span>*</span></label>
+            <input type="text" id="f-labo" placeholder="Ex. : EconomiX, LAPPS...">
+          </div>
+          <div class="fgroup">
+            <label>Email universitaire <span>*</span></label>
+            <input type="email" id="f-email" placeholder="prenom.nom@parisnanterre.fr">
+          </div>
+          <div class="fgroup">
+            <label>Téléphone</label>
+            <input type="tel" id="f-tel" placeholder="01 40 97 XX XX">
+          </div>
+        </div>
+        <div class="form-foot">
+          <span class="form-foot-info">Étape 2 sur 3</span>
+          <div style="display:flex;gap:0.6rem">
+            <button class="btn-outline" onclick="fPrev(2)">← Retour</button>
+            <button class="btn-rouge" onclick="fNext(2)">Vérifier →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 3 RÉCAP -->
+      <div id="fe3" style="display:none">
+        <div class="form-inner">
+          <div class="recap-block">
+            <h4>Le projet</h4>
+            <div class="recap-row"><span class="rl">Type</span><span class="rv" id="r-type"></span></div>
+            <div class="recap-row"><span class="rl">Intitulé</span><span class="rv" id="r-intitule"></span></div>
+            <div class="recap-row"><span class="rl">Financeur</span><span class="rv" id="r-financeur"></span></div>
+            <div class="recap-row"><span class="rl">Date prévue</span><span class="rv" id="r-date"></span></div>
+          </div>
+          <div class="recap-block">
+            <h4>Responsable scientifique</h4>
+            <div class="recap-row"><span class="rl">Nom</span><span class="rv" id="r-nom"></span></div>
+            <div class="recap-row"><span class="rl">Laboratoire</span><span class="rv" id="r-labo"></span></div>
+            <div class="recap-row"><span class="rl">Email</span><span class="rv" id="r-email"></span></div>
+          </div>
+          <div class="info-box rouge">
+            ⚠️ <div style="font-size:0.8rem">En soumettant, vous vous engagez à ne déposer aucun dossier ni signer d'accord avant le retour de la DRED.</div>
+          </div>
+        </div>
+        <div class="form-foot">
+          <span class="form-foot-info">Étape 3 sur 3</span>
+          <div style="display:flex;gap:0.6rem">
+            <button class="btn-outline" onclick="fPrev(3)">← Modifier</button>
+            <button class="btn-rouge" onclick="submitForm()">✓ Envoyer la déclaration</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION -->
+      <div id="fe4" style="display:none">
+        <div class="confirm-wrap">
+          <div class="confirm-check">✓</div>
+          <h2 style="font-size:1.2rem;font-weight:700;color:var(--vert)">Déclaration envoyée</h2>
+          <p style="font-size:0.85rem;color:var(--gris-moyen);margin-top:0.3rem">Votre déclaration a été transmise à la DRED.</p>
+          <div class="confirm-num" id="c-num">DRED-2026-0001</div>
+          <p style="font-size:0.78rem;color:var(--gris-moyen)">Conservez ce numéro pour tout échange avec la DRED</p>
+          <div class="confirm-next">
+            <strong>Prochaines étapes :</strong><br>
+            • Accusé de réception par email sous <strong>24h</strong><br>
+            • Prise de contact de la DRED sous <strong>48h ouvrées</strong><br>
+            • Ouverture d'un dossier dans OSCAR
+          </div>
+          <button class="btn-outline" style="margin-top:1.2rem" onclick="restart()">← Retour au guichet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTACTS -->
+<div class="contacts-band">
+  <h3>Contacts DRED</h3>
+  <div class="contacts-grid">
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div>
+        <div class="contact-label">Conventions & valorisation</div>
+        <div class="contact-val">valo-convention@liste.parisnanterre.fr</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">👤</div>
+      <div>
+        <div class="contact-label">Chargés d'appui à la recherche</div>
+        <div class="contact-val">Voir l'annuaire DRED</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🏛</div>
+      <div>
+        <div class="contact-label">Service de valorisation</div>
+        <div class="contact-val">Bâtiment B — Campus de Nanterre</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  Université Paris Nanterre — Direction de la Recherche et des Études Doctorales — Guichet Projets de Recherche
+</div>
+
+<script>
+let currentType = '';
+let fStep = 1;
+
+function orient(type) {
+  // Masquer tous les panneaux
+  document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('visible'));
+  // Désélectionner les cartes
+  document.querySelectorAll('.orient-card').forEach(c => c.classList.remove('selected'));
+  // Sélectionner la carte cliquée
+  event.currentTarget.classList.add('selected');
+  // Afficher le bon panneau
+  const panel = document.getElementById('r-' + type);
+  if (panel) {
+    panel.classList.add('visible');
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+}
+
+function showForm(type) {
+  currentType = type;
+  document.getElementById('type-display').textContent = type;
+  document.getElementById('form-title').textContent = 'Déclaration — ' + type;
+  document.getElementById('form-section').classList.add('visible');
+  // Reset étapes
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('fe' + i);
+    if (el) el.style.display = i === 1 ? 'block' : 'none';
+  }
+  updateDots(1);
+  fStep = 1;
+  setTimeout(() => document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function hideForm() {
+  document.getElementById('form-section').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateDots(step) {
+  for (let i = 1; i <= 3; i++) {
+    const d = document.getElementById('pd' + i);
+    d.classList.remove('active', 'done');
+    if (i < step) d.classList.add('done');
+    else if (i === step) d.classList.add('active');
+  }
+}
+
+function fNext(from) {
+  if (from === 1) {
+    if (!document.getElementById('f-intitule').value || !document.getElementById('f-financeur').value || !document.getElementById('f-date').value) {
+      alert('Merci de remplir les champs obligatoires (*)'); return;
+    }
+  }
+  if (from === 2) {
+    if (!document.getElementById('f-prenom').value || !document.getElementById('f-nom').value || !document.getElementById('f-labo').value || !document.getElementById('f-email').value) {
+      alert('Merci de remplir les champs obligatoires (*)'); return;
+    }
+    // Remplir récap
+    document.getElementById('r-type').textContent = currentType;
+    document.getElementById('r-intitule').textContent = document.getElementById('f-intitule').value;
+    document.getElementById('r-financeur').textContent = document.getElementById('f-financeur').value;
+    const d = document.getElementById('f-date').value;
+    document.getElementById('r-date').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR') : '—';
+    document.getElementById('r-nom').textContent = document.getElementById('f-prenom').value + ' ' + document.getElementById('f-nom').value;
+    document.getElementById('r-labo').textContent = document.getElementById('f-labo').value;
+    document.getElementById('r-email').textContent = document.getElementById('f-email').value;
+  }
+  document.getElementById('fe' + from).style.display = 'none';
+  document.getElementById('fe' + (from + 1)).style.display = 'block';
+  updateDots(from + 1);
+  fStep = from + 1;
+  document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function fPrev(from) {
+  document.getElementById('fe' + from).style.display = 'none';
+  document.getElementById('fe' + (from - 1)).style.display = 'block';
+  updateDots(from - 1);
+  fStep = from - 1;
+}
+
+function submitForm() {
+  const num = 'DRED-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+  document.getElementById('c-num').textContent = num;
+  document.getElementById('fe3').style.display = 'none';
+  document.getElementById('fe4').style.display = 'block';
+  document.getElementById('form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restart() {
+  document.getElementById('form-section').classList.remove('visible');
+  document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.orient-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('input, textarea').forEach(el => el.value = '');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
